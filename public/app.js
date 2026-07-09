@@ -1,13 +1,4 @@
-// ====================================================
-// SocialHub - Frontend JavaScript
-// This one file handles every page. At the bottom we
-// check which page we are on and call the right function.
-// ====================================================
 
-// ---------------- Helper Functions ----------------
-
-// simple helper to escape user text before putting it into the page
-// (stops someone from breaking the page by typing html/script tags in a post)
 function escapeHtml(text) {
     if (!text) return "";
     let div = document.createElement("div");
@@ -15,7 +6,6 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-// turns a mysql date into something like "2 hours ago"
 function timeAgo(dateString) {
     const now = new Date();
     const posted = new Date(dateString);
@@ -32,7 +22,6 @@ function timeAgo(dateString) {
     return posted.toLocaleDateString();
 }
 
-// works out the correct image url, falling back to the default avatar
 function getImageUrl(fileName) {
     if (!fileName) {
         return "/uploads/default-avatar.png";
@@ -40,7 +29,6 @@ function getImageUrl(fileName) {
     return "/uploads/" + fileName;
 }
 
-// asks the server who (if anyone) is currently logged in
 async function getCurrentUser() {
     try {
         const response = await fetch("/currentuser");
@@ -52,7 +40,6 @@ async function getCurrentUser() {
     }
 }
 
-// ---------------- Navbar (feed.html + profile.html) ----------------
 
 let loggedInUser = null;
 
@@ -102,7 +89,6 @@ function setupSearch() {
             return;
         }
 
-        // wait a little bit so we are not sending a request on every keystroke
         searchTimer = setTimeout(async function () {
             try {
                 const response = await fetch("/search?query=" + encodeURIComponent(query));
@@ -127,7 +113,6 @@ function setupSearch() {
         }, 300);
     });
 
-    // hide the dropdown when clicking anywhere else on the page
     document.addEventListener("click", function (e) {
         if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
             searchResults.style.display = "none";
@@ -135,16 +120,12 @@ function setupSearch() {
     });
 }
 
-// ---------------- Index Page ----------------
-
 async function initIndexPage() {
     const currentUserData = await getCurrentUser();
     if (currentUserData.loggedIn) {
         window.location.href = "feed.html";
     }
 }
-
-// ---------------- Register Page ----------------
 
 function initRegisterPage() {
     const registerForm = document.getElementById("registerForm");
@@ -180,8 +161,6 @@ function initRegisterPage() {
     });
 }
 
-// ---------------- Login Page ----------------
-
 function initLoginPage() {
     const loginForm = document.getElementById("loginForm");
 
@@ -213,8 +192,6 @@ function initLoginPage() {
         }
     });
 }
-
-// ---------------- Feed Page ----------------
 
 async function initFeedPage() {
     loggedInUser = await setupNavbar();
@@ -286,7 +263,6 @@ async function loadPosts() {
     }
 }
 
-// builds the html for one post card - used on both feed.html and profile.html
 function buildPostCard(postData) {
     const heartClass = postData.likedByMe ? "bi-heart-fill" : "bi-heart";
     const likedClass = postData.likedByMe ? "liked" : "";
@@ -340,11 +316,8 @@ function buildPostCard(postData) {
     </div>`;
 }
 
-// adds click/submit handlers to every post card currently on the page
-// (called again every time new post cards get added to the page)
 function attachPostEventListeners() {
 
-    // like / unlike
     document.querySelectorAll(".like-btn").forEach(function (btn) {
         btn.onclick = async function () {
             const postId = btn.getAttribute("data-post-id");
@@ -382,7 +355,6 @@ function attachPostEventListeners() {
         };
     });
 
-    // toggle comment section open/closed + load comments the first time
     document.querySelectorAll(".comment-toggle-btn").forEach(function (btn) {
         btn.onclick = function () {
             const postId = btn.getAttribute("data-post-id");
@@ -397,7 +369,6 @@ function attachPostEventListeners() {
         };
     });
 
-    // add a new comment
     document.querySelectorAll(".add-comment-form").forEach(function (form) {
         form.onsubmit = async function (e) {
             e.preventDefault();
@@ -421,7 +392,6 @@ function attachPostEventListeners() {
                     input.value = "";
                     loadComments(postId);
 
-                    // bump up the comment count shown on the button
                     const postCard = document.querySelector('.card[data-post-id="' + postId + '"]');
                     const countSpan = postCard.querySelector(".comment-count");
                     countSpan.innerText = parseInt(countSpan.innerText) + 1;
@@ -434,7 +404,6 @@ function attachPostEventListeners() {
         };
     });
 
-    // delete a post
     document.querySelectorAll(".delete-post-btn").forEach(function (btn) {
         btn.onclick = async function () {
             const postId = btn.getAttribute("data-post-id");
@@ -487,8 +456,6 @@ async function loadComments(postId) {
         commentList.innerHTML = `<p class="text-muted small mb-1">Could not load comments.</p>`;
     }
 }
-
-// ---------------- Profile Page ----------------
 
 async function initProfilePage() {
     loggedInUser = await setupNavbar();
@@ -655,9 +622,6 @@ function renderProfilePosts(posts) {
     attachPostEventListeners();
 }
 
-// ====================================================
-// Figure out which page we are on and run its code
-// ====================================================
 document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("registerForm")) {
         initRegisterPage();
