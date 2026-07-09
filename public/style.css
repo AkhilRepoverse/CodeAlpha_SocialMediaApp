@@ -1,0 +1,101 @@
+/* Custom styles - Bootstrap handles most of the design, this just adds a few extra touches */
+
+body {
+    background-color: #f0f2f5;
+}
+
+/* small round profile pictures used in navbar / post cards */
+.avatar-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* bigger profile picture used on the profile page */
+.avatar-lg {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #dee2e6;
+}
+
+.post-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.post-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.post-caption {
+    white-space: pre-wrap;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.post-actions {
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+    padding-top: 8px;
+}
+
+.like-btn.liked {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.comment-toggle-btn {
+    color: #495057;
+}
+
+/* search dropdown that appears under the navbar search box */
+#searchResults {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1050;
+    top: 100%;
+    display: none;
+}
+
+#searchResults a {
+    text-decoration: none;
+    color: #212529;
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 60px auto;
+}
+
+.comment-item {
+    font-size: 0.9rem;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-item:last-child {
+    border-bottom: none;
+}
+
+.hero-section {
+    padding: 90px 0 60px 0;
+    text-align: center;
+    background: linear-gradient(180deg, #eaf2ff 0%, #ffffff 100%);
+}
+
+.post-time {
+    font-size: 0.8rem;
+    color: #6c757d;
+}

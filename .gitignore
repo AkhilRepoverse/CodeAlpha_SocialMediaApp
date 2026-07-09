@@ -1,0 +1,11 @@
+
+node_modules/
+
+.env
+
+uploads/*
+!uploads/default-avatar.png
+
+
+.DS_Store
+*.log
