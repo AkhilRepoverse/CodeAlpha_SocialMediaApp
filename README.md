@@ -236,5 +236,5 @@ Open **http://localhost:5000** in your browser to use the app.
 
 ## Author
 
-Made by [Your Name] — B.Tech CSE, [Your College Name]
+Made by Akhilesh Rawat — B.Tech CSE, DBUU
 Submitted as an internship/mini project.
